@@ -63,7 +63,7 @@ export default function GuidePage() {
         <h2 id="beach-title" className="display text-5xl text-teal-500 md:text-6xl">Beach basics</h2>
         <ul className="mt-8 grid gap-4 sm:grid-cols-3">
           {[
-            { icon: Umbrella, title: "Free beaches", text: "The Wildwoods' beaches are free to enjoy — no beach tags needed." },
+            { icon: Umbrella, title: "Free beaches", text: "The Wildwoods' beaches are free to enjoy, with no beach tags needed." },
             { icon: Sun, title: "Swim near a lifeguard", text: "Lifeguards are on duty in season. Swim at guarded beaches and follow flag warnings." },
             { icon: Info, title: "Know the local rules", text: "Each town sets its own rules for bikes, pets, umbrellas and alcohol. Check before you go." },
           ].map((t) => (
@@ -134,7 +134,7 @@ export default function GuidePage() {
       <div className="mt-20 flex flex-col items-start justify-between gap-6 rounded-[2.5rem] bg-sun-500 p-8 text-teal-700 md:flex-row md:items-center md:p-10">
         <div>
           <p className="display text-4xl md:text-5xl">Plan your days in 30 seconds</p>
-          <p className="mt-2 font-medium">Pick a style, a length and your interests — we&rsquo;ll map out the rest.</p>
+          <p className="mt-2 font-medium">Pick a style, a length and your interests, and we&rsquo;ll map out the rest.</p>
         </div>
         <Link href="/#itinerary" className="inline-flex h-14 shrink-0 items-center gap-2 rounded-full bg-teal-500 px-7 font-semibold text-white transition hover:bg-teal-600">
           Build your trip <ArrowRight className="size-5" aria-hidden="true" />

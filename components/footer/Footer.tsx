@@ -98,9 +98,6 @@ function FooterContent() {
               <Link href={legalHref("accessibility")} className="hover:text-white">Accessibility</Link>
             </li>
             <li>
-              <Link href="/credits" className="hover:text-white">Photo Credits</Link>
-            </li>
-            <li>
               <a
                 href="#top"
                 className="inline-flex items-center gap-2 rounded-full bg-sun-500 px-4 py-2 font-semibold text-teal-700 transition hover:bg-sun-300"

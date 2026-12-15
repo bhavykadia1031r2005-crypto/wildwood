@@ -216,7 +216,7 @@ export function ItineraryResults({
           </motion.ol>
         </AnimatePresence>
         <p className="mt-8 text-sm text-ink/55">
-          Suggestions are generated in your browser from a curated sample of local ideas — check hours,
+          Suggestions are generated in your browser from a curated sample of local ideas. Check hours,
           seasons and tickets before you go.
         </p>
       </div>

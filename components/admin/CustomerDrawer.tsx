@@ -75,7 +75,7 @@ function Drawer({ customerId, onClose }: { customerId: string; onClose: () => vo
             <dl className="mt-3 grid gap-x-4 gap-y-2.5 text-sm sm:grid-cols-2">
               <Field icon={UserRound} label="Name" value={p.customer.name} />
               <Field icon={Mail} label="Email" value={p.customer.email} />
-              <Field icon={Building2} label="Company" value={p.customer.company ?? "—"} />
+              <Field icon={Building2} label="Company" value={p.customer.company ?? "N/A"} />
               <Field icon={Phone} label="Phone" value={p.customer.phoneOnFile ? "On file (hidden)" : "Not provided"} />
             </dl>
             <p className="mt-3 text-[0.72rem] text-gray-500">Contact details are visible to authorized admins only and never sent to public analytics endpoints.</p>
@@ -85,7 +85,7 @@ function Drawer({ customerId, onClose }: { customerId: string; onClose: () => vo
             <Stat label="First seen" value={fmtDay(p.firstSeen)} />
             <Stat label="Last seen" value={fmtDay(p.lastSeen)} />
             <Stat label="Recorded visits" value={fmtNumber(p.sessions.length)} />
-            <Stat label="First visit → inquiry" value={p.daysToFirstInquiry === null ? "—" : fmtDuration(p.daysToFirstInquiry)} />
+            <Stat label="First visit → inquiry" value={p.daysToFirstInquiry === null ? "N/A" : fmtDuration(p.daysToFirstInquiry)} />
           </dl>
 
           <section aria-labelledby="sources-h" className="grid gap-4 sm:grid-cols-2">

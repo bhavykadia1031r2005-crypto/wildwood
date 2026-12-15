@@ -86,7 +86,7 @@ export function StayFilters({ filters, onChange }: { filters: Filters; onChange:
       <Group title="Nightly price (sample)">
         <div className="mb-4 flex items-center justify-between font-display text-lg font-bold text-teal-600">
           <span>${lo}</span>
-          <span className="text-ink/30">—</span>
+          <span className="text-base font-semibold text-ink/60">to</span>
           <span>
             ${hi}
             {hi === priceBounds.max ? "+" : ""}

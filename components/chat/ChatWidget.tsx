@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUp, RotateCcw, Sparkles, Square, X } from "lucide-react";
 import { LogoMark } from "@/components/brand/Logo";
+import { presetQuestions, starterQuestions } from "@/lib/assistant/presetQuestions";
 import { useReducedMotion } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 
@@ -14,13 +15,6 @@ type Problem = "not_configured" | "busy" | "error" | null;
 
 const STORAGE_KEY = "ww-chat-v1";
 const ease = [0.16, 1, 0.3, 1] as const;
-
-const suggestions = [
-  "Plan a rainy-day afternoon",
-  "Best beach for little kids?",
-  "Where should I watch the sunset?",
-  "What's on in the summer?",
-];
 
 const problemCopy: Record<Exclude<Problem, null>, string> = {
   not_configured:
@@ -168,6 +162,22 @@ export function ChatWidget() {
 
   const pathname = usePathname();
   const lastUser = [...messages].reverse().find((m) => m.role === "user");
+  // After an answer, offer a few ready-made questions the visitor hasn't asked yet.
+  const asked = new Set(messages.filter((m) => m.role === "user").map((m) => m.content));
+  const start = lastUser ? presetQuestions.findIndex((p) => p.question === lastUser.content) + 1 : 0;
+  const lastAnswer = messages.at(-1);
+  // After a trip plan, offer ways to change it; otherwise, other topics.
+  const planShown = lastAnswer?.role === "assistant" && /^Day 1:/m.test(lastAnswer.content);
+  const moreQuestions = planShown
+    ? [
+        { id: "tweak-days", question: /\b2-day\b/.test(lastAnswer.content) ? "Make it 3 days" : "Make it 2 days" },
+        { id: "tweak-food", question: "Add more food" },
+        { id: "tweak-another", question: "Show me another plan" },
+      ]
+    : [...presetQuestions.slice(start), ...presetQuestions.slice(0, start)]
+        .filter((p) => p.id !== "plan" && !asked.has(p.question))
+        .slice(0, 3);
+  const showMore = !busy && !problem && lastAnswer?.role === "assistant" && moreQuestions.length > 0;
   const transition = reduced ? { duration: 0 } : { duration: 0.4, ease };
 
   // The visitor-facing guide doesn't belong in the admin dashboard.
@@ -233,20 +243,7 @@ export function ChatWidget() {
                 tell me your dates and I&rsquo;ll sketch a plan.
               </Bubble>
 
-              {messages.length === 0 && !problem && (
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {suggestions.map((s) => (
-                    <button
-                      key={s}
-                      type="button"
-                      onClick={() => send(s)}
-                      className="rounded-full bg-white px-3.5 py-2 text-left text-sm font-semibold text-teal-600 ring-1 ring-teal-500/15 transition hover:bg-sun-500 hover:ring-sun-500"
-                    >
-                      {s}
-                    </button>
-                  ))}
-                </div>
-              )}
+              {messages.length === 0 && !problem && <QuestionChips questions={starterQuestions} onPick={send} />}
 
               {messages.map((m) =>
                 m.role === "assistant" && m.state === "streaming" && !m.content ? (
@@ -257,6 +254,8 @@ export function ChatWidget() {
                   </Bubble>
                 ),
               )}
+
+              {showMore && <QuestionChips questions={moreQuestions} onPick={send} label={planShown ? "Change this plan" : "More questions"} />}
 
               {problem && (
                 <div className="rounded-2xl bg-sun-100 p-3.5 text-sm leading-relaxed text-teal-700" role="status">
@@ -394,6 +393,31 @@ function Bubble({ role, children }: { role: Role; children: React.ReactNode }) {
       >
         {children}
       </p>
+    </div>
+  );
+}
+
+function QuestionChips({
+  questions,
+  onPick,
+  label = "Suggested questions",
+}: {
+  questions: { id: string; question: string }[];
+  onPick: (question: string) => void;
+  label?: string;
+}) {
+  return (
+    <div role="group" aria-label={label} className="flex flex-wrap gap-2 pt-1">
+      {questions.map((q) => (
+        <button
+          key={q.id}
+          type="button"
+          onClick={() => onPick(q.question)}
+          className="rounded-full bg-white px-3.5 py-2 text-left text-sm font-semibold text-teal-600 ring-1 ring-teal-500/15 transition hover:bg-sun-500 hover:ring-sun-500"
+        >
+          {q.question}
+        </button>
+      ))}
     </div>
   );
 }

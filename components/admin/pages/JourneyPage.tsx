@@ -48,7 +48,7 @@ export function JourneyPage() {
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Identified customers" value={fmtNumber(candidates.length)} sub="matched by an inquiry form (all time)" info="A person is identified only after they submit their details. Earlier visits from the same browser are linked through the first-party visitor ID." />
         <StatCard label="Inquirers who visited before" value={fmtPercent(rti.inquirers ? rti.returningInquirers / rti.inquirers : 0)} sub={`${fmtNumber(rti.returningInquirers)} of ${fmtNumber(rti.inquirers)} in this period`} />
-        <StatCard label="First visit → first inquiry" value={firstInq.median === null ? "—" : fmtDuration(firstInq.median)} sub="median, first inquiries in this period" />
+        <StatCard label="First visit → first inquiry" value={firstInq.median === null ? "N/A" : fmtDuration(firstInq.median)} sub="median, first inquiries in this period" />
         <StatCard label="Switched service" value={fmtNumber(cross.length)} sub="later inquiry for a different service" />
       </div>
 
@@ -112,8 +112,8 @@ export function JourneyPage() {
                     { k: "First visit", v: fmtDay(profile.firstSeen) },
                     { k: "Most recent visit", v: fmtDay(profile.lastSeen) },
                     { k: "Recorded visits", v: fmtNumber(profile.sessions.length) },
-                    { k: "Avg. time between visits", v: profile.avgGap === null ? "—" : fmtDuration(Math.round(profile.avgGap)) },
-                    { k: "First visit → inquiry", v: profile.daysToFirstInquiry === null ? "—" : fmtDuration(profile.daysToFirstInquiry) },
+                    { k: "Avg. time between visits", v: profile.avgGap === null ? "N/A" : fmtDuration(Math.round(profile.avgGap)) },
+                    { k: "First visit → inquiry", v: profile.daysToFirstInquiry === null ? "N/A" : fmtDuration(profile.daysToFirstInquiry) },
                     { k: "Inquiries", v: fmtNumber(profile.inquiries.length) },
                   ].map((x) => (
                     <div key={x.k} className="rounded-lg bg-gray-50 px-3 py-2.5">

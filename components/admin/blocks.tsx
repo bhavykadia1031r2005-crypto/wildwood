@@ -94,7 +94,7 @@ export function ReturningSnapshot({ className }: { className?: string }) {
               {w.rate !== null && <div className="h-2 rounded-full" style={{ width: `${Math.min(100, w.rate * 100 * 2)}%`, background: C.returning }} />}
             </div>
             <span className="text-right font-semibold tabular-nums text-gray-900" title={w.rate === null ? "Not enough follow-up time yet" : `${w.returned} of ${w.eligible}`}>
-              {w.rate === null ? "—" : fmtPercent(w.rate)}
+              {w.rate === null ? "N/A" : fmtPercent(w.rate)}
             </span>
           </div>
         ))}

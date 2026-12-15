@@ -236,7 +236,7 @@ export const calendarEvents: CalendarEvent[] = [
     summary:
       "Wildwoods Oldies Spectacular returns October 17, 2026, at 7 p.m. in the Wildwoods Convention Center. Produced by the Bobby Rydell Foundation.",
     description:
-      "Wildwoods Oldies Spectacular returns October 17, 2026, at 7 p.m. in the Starlight Ballroom in the Wildwoods Convention Center. The music that built a generation returns to the shore — and this year, history takes center stage. Now proudly produced by the Bobby Rydell Foundation, featuring The Chiclettes, Jay Siegel & The Tokens, Clyde McFatters Drifters, and The Trammps, hosted by Tommy Cono. This isn’t just another concert. It is a celebration of the sound that made Wildwood famous. Tickets are now available online at TicketMaster.com . Order by phone: 610-812-8044.",
+      "Wildwoods Oldies Spectacular returns October 17, 2026, at 7 p.m. in the Starlight Ballroom in the Wildwoods Convention Center. The music that built a generation returns to the shore, and this year, history takes center stage. Now proudly produced by the Bobby Rydell Foundation, featuring The Chiclettes, Jay Siegel & The Tokens, Clyde McFatters Drifters, and The Trammps, hosted by Tommy Cono. This isn’t just another concert. It is a celebration of the sound that made Wildwood famous. Tickets are now available online at TicketMaster.com . Order by phone: 610-812-8044.",
     website: "https://www.thebobbyrydellfoundation.org/",
     page: "https://wildwoodsnj.com/event/wildwoods-oldies-spectacular-concert/",
     image: "/images/events/wildwoods-oldies-spectacular-concert.jpg",
@@ -293,7 +293,7 @@ export const calendarEvents: CalendarEvent[] = [
     summary:
       "Get ready for Boos & Brews at MudHen on Saturday, October 24! Join us in The Station House from 7–11 p.m. for a spooky night of live music, Halloween",
     description:
-      "on Saturday, October 24! Join us in The Station House from 7–11 p.m. for a spooky night of live music, Halloween costumes, festive entertainment, and plenty of MudHen fun. Cheers The Band will be bringing the party from 7–11 p.m., and they’ll be dressed up in costume to keep the Halloween vibes going all night long. The celebration will also feature Face Painting by Donna from 6 –10 p.m., Circus Performers from 7–10 p.m., and a Costume Contest with prizes for the funniest, scariest, and best couple costumes. To participate in the costume contest, visit our Costume Contest Backdrop during the event. We’ll snap your photo and post it on our Instagram Story — the public will vote, and the top winners will score $100 MudHen gift cards!",
+      "on Saturday, October 24! Join us in The Station House from 7–11 p.m. for a spooky night of live music, Halloween costumes, festive entertainment, and plenty of MudHen fun. Cheers The Band will be bringing the party from 7–11 p.m., and they’ll be dressed up in costume to keep the Halloween vibes going all night long. The celebration will also feature Face Painting by Donna from 6 –10 p.m., Circus Performers from 7–10 p.m., and a Costume Contest with prizes for the funniest, scariest, and best couple costumes. To participate in the costume contest, visit our Costume Contest Backdrop during the event. We’ll snap your photo and post it on our Instagram Story. The public will vote, and the top winners will score $100 MudHen gift cards!",
     website: "http://mudhenbrew.com",
     page: "https://wildwoodsnj.com/event/boos-brews-at-mudhen/",
     image: "/images/events/boos-brews-at-mudhen.jpg",
@@ -312,7 +312,7 @@ export const calendarEvents: CalendarEvent[] = [
     summary:
       "Mark your calendars for a frightfully fun family night on Saturday, October 24, 2026, when the Greater Wildwoods Elks Lodge #1896 transforms into a",
     description:
-      "Mark your calendars for a frightfully fun family night on Saturday, October 24, 2026, when the Greater Wildwoods Elks Lodge #1896 transforms into a ghostly playground! Join the community at 109 West 1st Avenue between 5:30 p.m. and 8:00 p.m. for a free walk-through “haunted house” experience—designed to delight (and delightfully spook) kids and trick-or-treaters of all ages. As you navigate the themed rooms, you’ll receive festive treats along the way (while they last!) For more information, visit elks1896.com",
+      "Mark your calendars for a frightfully fun family night on Saturday, October 24, 2026, when the Greater Wildwoods Elks Lodge #1896 transforms into a ghostly playground! Join the community at 109 West 1st Avenue between 5:30 p.m. and 8:00 p.m. for a free walk-through “haunted house” experience, designed to delight (and delightfully spook) kids and trick-or-treaters of all ages. As you navigate the themed rooms, you’ll receive festive treats along the way (while they last!) For more information, visit elks1896.com",
     website: "https://www.elks1896.com/",
     page: "https://wildwoodsnj.com/event/greater-wildwood-elks-halloween-haunted-house/",
     image: "/images/events/greater-wildwood-elks-halloween-haunted-house.jpg",
@@ -350,7 +350,7 @@ export const calendarEvents: CalendarEvent[] = [
     summary:
       "Celebrate the start of your forever at the Wildwoods Wedding Expo, South Jersey’s premier bridal event on Sunday, October 25, 2026, from 12 – 4 pm! More",
     description:
-      "Celebrate the start of your forever at the Wildwoods Wedding Expo, South Jersey’s premier bridal event on Sunday, October 25, 2026, from 12 – 4 pm! More than just a single day, your wedding is a journey filled with unforgettable moments — and this expo brings together everything you need to make them extraordinary. Meet the region’s top wedding professionals, from photographers, florists, and bakers to venues, entertainment, and more. Enjoy live entertainment, get inspired by creative displays, and take advantage of exclusive show specials. Couples will also have the chance to win exciting door prizes throughout the afternoon! Whether you’re planning a bridal shower, rehearsal dinner, ceremony, or reception, the Wildwoods Convention Center and our expert exhibitors are here to help you design a wedding experience that your family and friends will cherish for a lifetime. For more information, call 732-506-6800. Tickets & registration available at PlanItExpo.com",
+      "Celebrate the start of your forever at the Wildwoods Wedding Expo, South Jersey’s premier bridal event on Sunday, October 25, 2026, from 12 – 4 pm! More than just a single day, your wedding is a journey filled with unforgettable moments, and this expo brings together everything you need to make them extraordinary. Meet the region’s top wedding professionals, from photographers, florists, and bakers to venues, entertainment, and more. Enjoy live entertainment, get inspired by creative displays, and take advantage of exclusive show specials. Couples will also have the chance to win exciting door prizes throughout the afternoon! Whether you’re planning a bridal shower, rehearsal dinner, ceremony, or reception, the Wildwoods Convention Center and our expert exhibitors are here to help you design a wedding experience that your family and friends will cherish for a lifetime. For more information, call 732-506-6800. Tickets & registration available at PlanItExpo.com",
     website: "http://planitexpo.com",
     page: "https://wildwoodsnj.com/event/wildwoods-wedding-expo-2/",
     image: "/images/events/wildwoods-wedding-expo-2.jpg",
@@ -367,9 +367,9 @@ export const calendarEvents: CalendarEvent[] = [
     end: "2026-10-31",
     days: ["2026-10-30", "2026-10-31"],
     summary:
-      "This Halloween, the Byrne Community Center transforms into the Haunted Gym — a fun and fright-filled adventure for kids and families! Step inside if you",
+      "This Halloween, the Byrne Community Center transforms into the Haunted Gym, a fun and fright-filled adventure for kids and families! Step inside if you",
     description:
-      "This Halloween, the Byrne Community Center transforms into the Haunted Gym — a fun and fright-filled adventure for kids and families! Step inside if you dare and explore chilling mysteries, spooky sights, and sweet surprises around every corner. The City of Wildwood invites families, friends, and neighbors to enjoy a safe and exciting Halloween experience, complete with candy, decorations, and festive fun. Bring your courage — and your costumes — for a night full of treats and just the right amount of tricks on October 30 & 31, 2026. FREE! For more information, call 609.522.5837 or visit wildwoodnj.org",
+      "This Halloween, the Byrne Community Center transforms into the Haunted Gym, a fun and fright-filled adventure for kids and families! Step inside if you dare and explore chilling mysteries, spooky sights, and sweet surprises around every corner. The City of Wildwood invites families, friends, and neighbors to enjoy a safe and exciting Halloween experience, complete with candy, decorations, and festive fun. Bring your courage (and your costumes) for a night full of treats and just the right amount of tricks on October 30 & 31, 2026. FREE! For more information, call 609.522.5837 or visit wildwoodnj.org",
     website: "https://www.wildwoodnj.org/",
     page: "https://wildwoodsnj.com/event/byrne-community-center-haunted-gym/",
     image: "/images/events/byrne-community-center-haunted-gym.jpg",

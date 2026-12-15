@@ -47,7 +47,7 @@ npm run build && npm start   # production
    (`components/gallery/PhotoStripGuide.tsx`).
 9. **Destination CTA** (`#plan`).
 10. **Footer**: link columns, newsletter (validated, with a `/api/newsletter`
-   route), legal links, credits and back to top.
+   route), legal links and back to top.
 
 **AI guide (every page):** a sticky button bottom-right opens a chat panel
 (`components/chat/ChatWidget.tsx`) that streams answers from Claude Opus 5.5
@@ -141,6 +141,21 @@ October 2026 – January 2027, read from wildwoodsnj.com/events-calendar):
 Data lives in `data/eventsCalendar.ts` and photos in `public/images/events/`,
 with the date the calendar was read shown on the page.
 
+**About, Visitor Information and Contact:** facts come from the matching
+wildwoodsnj.com pages, rewritten in our own words.
+
+- **`/about`:** the island, a history timeline, awards and future plans
+  (`data/about.ts`).
+- **`/visitor-information`:** directions, getting around, parking, beach rules,
+  biking, boating and an FAQ (`data/visitorInfo.ts`). The AI guide reads the
+  same file.
+- **`/contact`:** the visitor line, a Convention Center map and a directory of
+  local numbers (`data/contact.ts`). There is no message form yet, because it
+  needs an inbox or service to send to.
+
+Fares, hours and phone numbers show the date they were read. Re-check them each
+season. All three pages are in the main nav.
+
 Supporting routes: `/guide` (the QR destination), `/events`, `/wishlist`, `/credits`,
 `/legal/privacy|terms|accessibility` (placeholders) and a branded 404.
 
@@ -220,8 +235,8 @@ guessed:
 | --- | --- |
 | Logo (`NEXT_PUBLIC_LOGO_SRC`) | Official logo in `public/brand/` (see `public/brand/README.md`) |
 | Site URL / QR target | QR uses the current browser origin + `/guide` and notes when it's a local address |
-| Social profiles | Icons shown disabled with "coming soon" |
-| Contact details | Not rendered |
+| Social profiles | Footer and `/contact` link to the official profiles (data/contact.ts); set the env vars to override |
+| Contact details | Hidden in the footer; `/contact` shows the official visitor line from `data/contact.ts` |
 | Legal URLs | Link to local placeholder pages |
 | Map tiles | OpenStreetMap community tiles (switch to a keyed provider for production) |
 | Newsletter webhook | Sign-ups validated but not stored; UI says "preview mode" |
@@ -250,7 +265,8 @@ for an API later:
 ## Media
 
 All photography is real Wildwoods imagery from Wikimedia Commons (public domain,
-CC0, CC BY and CC BY-SA). Credits appear in the lightbox and on `/credits`.
+CC0, CC BY and CC BY-SA). Credits are listed on `/credits`, which nothing links to at the
+moment; the CC BY and CC BY-SA photos need their credit shown somewhere visitors can find it.
 
 - **Hero video** (`public/media/hero/wildwoods-hero-1080.mp4` ~5.9 MB and
   `wildwoods-hero-720.mp4` ~2.7 MB for phones) is the team-supplied

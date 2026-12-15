@@ -1,5 +1,5 @@
 import { siteConfig } from "@/lib/site";
-import { cn } from "@/lib/utils";
+import { officialSocial } from "@/data/contact";
 
 const icons = {
   instagram: (
@@ -27,39 +27,32 @@ const labels: Record<keyof typeof icons, string> = {
 };
 
 /**
- * Social profile links. Profiles that haven't been configured in `lib/site.ts`
- * render as visibly disabled placeholders rather than guessed URLs.
+ * Social profile links: the URL set in `lib/site.ts` (or its environment
+ * variable), else the official Wildwoods profile from data/contact.ts. A network
+ * with no URL is left out.
  */
 export function SocialIcons() {
-  const entries = Object.keys(icons) as (keyof typeof icons)[];
-  const anyMissing = entries.some((k) => !siteConfig.social[k]);
+  const links = (Object.keys(icons) as (keyof typeof icons)[])
+    .map((key) => ({ key, href: siteConfig.social[key] || officialSocial[key] }))
+    .filter((l) => l.href);
+  if (!links.length) return null;
   return (
-    <div>
-      <ul className="flex gap-2">
-        {entries.map((key) => {
-          const href = siteConfig.social[key];
-          const glyph = (
+    <ul className="flex gap-2">
+      {links.map(({ key, href }) => (
+        <li key={key}>
+          <a
+            href={href}
+            target="_blank"
+            rel="noreferrer me"
+            aria-label={`${siteConfig.name} on ${labels[key]}`}
+            className="grid size-11 place-items-center rounded-full text-white ring-1 ring-inset ring-white/25 transition hover:bg-sun-500 hover:text-teal-700 hover:ring-sun-500"
+          >
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               {icons[key]}
             </svg>
-          );
-          const cls = "grid size-11 place-items-center rounded-full ring-1 ring-inset ring-white/25 transition";
-          return (
-            <li key={key}>
-              {href ? (
-                <a href={href} target="_blank" rel="noreferrer me" aria-label={`${siteConfig.name} on ${labels[key]}`} className={cn(cls, "text-white hover:bg-sun-500 hover:text-teal-700 hover:ring-sun-500")}>
-                  {glyph}
-                </a>
-              ) : (
-                <span role="img" aria-label={`${labels[key]} link not yet configured`} title={`${labels[key]}: add the official profile URL in lib/site.ts`} className={cn(cls, "cursor-not-allowed text-white/40")}>
-                  {glyph}
-                </span>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-      {anyMissing && <p className="mt-2 text-xs text-white/45">Official social profiles coming soon.</p>}
-    </div>
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }

@@ -160,7 +160,7 @@ export function InquiryTable({ table, total, onOpen }: { table: ReturnType<typeo
                   <Td align="right">{r.visits}</Td>
                   <Td>{fmtDay(r.firstVisit)}</Td>
                   <Td>{fmtDay(r.latestVisit)}</Td>
-                  <Td className="text-gray-600">{r.company ?? <span className="text-gray-400">—</span>}</Td>
+                  <Td className="text-gray-600">{r.company ?? <span className="text-gray-400">N/A</span>}</Td>
                   <Td>{r.rep}</Td>
                 </tr>
               ))}

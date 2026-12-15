@@ -171,7 +171,7 @@ function MyList() {
 
       <p className="mt-10 flex gap-3 rounded-3xl bg-sun-50 p-5 text-sm leading-relaxed text-teal-700 ring-1 ring-sun-300">
         <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-        Your wishlist is saved in this browser only — no account needed, and nothing is sent to us. Clearing your browsing data removes it. Places to
+        Your wishlist is saved in this browser only. You don&rsquo;t need an account, and nothing is sent to us. Clearing your browsing data removes it. Places to
         stay are sample listings until a booking partner is connected.
       </p>
     </div>

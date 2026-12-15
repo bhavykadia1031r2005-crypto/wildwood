@@ -46,7 +46,7 @@ export function HeroPage() {
       <CopyForm contentKey="hero" title="Hero copy" description="Text and buttons over the background video." fields={heroFields} />
       <ListEditor<SignatureEvent>
         title="Events calendar"
-        description="Pages of the flip calendar, in order. Dates vary yearly, so describe them by month or season."
+        description="Yearly pages of the flip calendar, in order. Dates vary yearly, so describe them by month or season. The next few dated events from the official events calendar are shown in front of these automatically."
         itemName="event"
         items={events}
         onSave={(next) => saveContent("events", next)}
@@ -332,7 +332,7 @@ export function NavigationPage() {
         fields={[
           { key: "primaryLabel", label: "Main button text", type: "text", required: true, maxLength: 22 },
           { key: "primaryHref", label: "Main button link", type: "link", required: true },
-          { key: "secondaryLabel", label: "Second button text", type: "text", required: true, maxLength: 22 },
+          { key: "secondaryLabel", label: "Second button text", type: "text", maxLength: 22, hint: "Leave empty to hide the button." },
           { key: "secondaryHref", label: "Second button link", type: "link", required: true },
         ]}
       />

@@ -85,8 +85,9 @@ export function TravelQRCode() {
           )}
         </div>
 
-        <figure className="relative mx-auto w-fit rotate-[-3deg] rounded-[2rem] bg-white p-5 pb-4 text-center text-teal-600 shadow-lift transition-transform duration-500 hover:rotate-0">
-          <div className="rounded-2xl bg-white p-1 ring-4 ring-sun-500">
+        <figure className="relative mx-auto w-fit max-w-[21rem] rotate-[-3deg] rounded-[2rem] bg-white p-5 pb-4 text-center text-teal-600 shadow-lift transition-transform duration-500 hover:rotate-0">
+          {/* The caption sets the card's width; the code fills it so the margins stay even. */}
+          <div className="overflow-hidden rounded-2xl bg-white p-1 ring-4 ring-sun-500">
             {target ? (
               <QRCodeSVG
                 value={target}
@@ -96,10 +97,10 @@ export function TravelQRCode() {
                 fgColor="#0A3B46"
                 bgColor="#FFFFFF"
                 title={`QR code linking to ${target}`}
-                className="block h-auto w-[180px] sm:w-[200px]"
+                className="block h-auto w-full"
               />
             ) : (
-              <div className="size-[180px] animate-pulse rounded-xl bg-teal-50 sm:size-[200px]" />
+              <div className="aspect-square w-full animate-pulse rounded-xl bg-teal-50" />
             )}
           </div>
           <figcaption className="mt-3 flex items-center justify-center gap-1.5 font-display text-sm font-bold uppercase tracking-wider">

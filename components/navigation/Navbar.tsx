@@ -58,7 +58,7 @@ export function Navbar({ overHero = true }: { overHero?: boolean }) {
       const cs = getComputedStyle(row);
       const gap = parseFloat(cs.columnGap) || 12;
       const inner = row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      const [linksW, mainW, secondW] = Array.from(probe.children, (el) => (el as HTMLElement).offsetWidth);
+      const [linksW, mainW, secondW = 0] = Array.from(probe.children, (el) => (el as HTMLElement).offsetWidth);
       // Logo, search + wishlist, the gaps between groups and some breathing room around the links.
       const fixed = (logo.current?.offsetWidth ?? 0) + (icons.current?.offsetWidth ?? 0) + gap * 2 + 32;
       const next: Fit =
@@ -165,13 +165,13 @@ export function Navbar({ overHero = true }: { overHero?: boolean }) {
                 ))}
               </ul>
               <span className={buttonClasses("sun", "sm", "h-11 shrink-0 px-5")}>{primaryCta.label}</span>
-              <span className={buttonClasses("outline-light", "sm", "h-11 shrink-0 px-5")}>{secondaryCta.label}</span>
+              {secondaryCta.label && <span className={buttonClasses("outline-light", "sm", "h-11 shrink-0 px-5")}>{secondaryCta.label}</span>}
             </div>
 
             <Link
               ref={logo}
               href="/#top"
-              aria-label="The Wildwoods, New Jersey — home"
+              aria-label="The Wildwoods, New Jersey: home"
               className="shrink-0 rounded-full"
               onClick={closeMenu}
             >
@@ -180,7 +180,8 @@ export function Navbar({ overHero = true }: { overHero?: boolean }) {
 
             <ul className={cn("mx-auto items-center gap-0.5", fit === "menu" ? "hidden" : "hidden lg:flex")}>
               {links.map((item) => {
-                const isActive = (item.section !== null && item.section === active) || onPage(item.href);
+                const isActive =
+                  (item.section !== null && item.section === active) || onPage(item.href) || Boolean(item.children?.some((c) => onPage(c.href)));
                 if (item.children?.length) return <NavDropdown key={item.id} item={item} active={isActive} />;
                 return (
                   <li key={item.id}>
@@ -230,15 +231,17 @@ export function Navbar({ overHero = true }: { overHero?: boolean }) {
               >
                 {primaryCta.label}
               </MagneticButton>
-              <MagneticButton
-                href={secondaryCta.href}
-                variant="outline-light"
-                size="sm"
-                wrapperClassName={fit === null ? "hidden min-[1360px]:inline-flex" : fit === "full" ? "inline-flex" : "hidden"}
-                className="h-11 px-5"
-              >
-                {secondaryCta.label}
-              </MagneticButton>
+              {secondaryCta.label && (
+                <MagneticButton
+                  href={secondaryCta.href}
+                  variant="outline-light"
+                  size="sm"
+                  wrapperClassName={fit === null ? "hidden min-[1360px]:inline-flex" : fit === "full" ? "inline-flex" : "hidden"}
+                  className="h-11 px-5"
+                >
+                  {secondaryCta.label}
+                </MagneticButton>
+              )}
               <button
                 ref={menuButton}
                 type="button"

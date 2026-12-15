@@ -118,11 +118,11 @@ const LAST = ["Carter", "Nguyen", "Rossi", "Murphy", "Patel", "Kowalski", "Benne
 const COMPANIES = ["Harbor Swim Club", "Shoreline Dance Academy", "Cape Youth Soccer", "Delaware Valley Seniors", "Bayside Marching Band", "Coastal Realty Group", "Pinecrest Church Group", "Atlantic Robotics Team", "Tri-State Car Club", "Lakeside Reunion Committee"];
 const MESSAGES: Record<ServiceId, string[]> = {
   stays: ["Looking for a family-friendly motel near the beach for a week in July.", "Do you have recommendations for pet-friendly rentals in the Crest?", "Need two rooms close to the boardwalk for a long weekend."],
-  events: ["When are this year's fireworks nights scheduled?", "Interested in vendor space at a summer festival.", "Planning a trip around the kite festival — what dates should we target?"],
-  amusements: ["Do the piers offer group ticket discounts?", "Which rides are open in early May?", "Planning a school trip to the piers — who should we contact?"],
+  events: ["When are this year's fireworks nights scheduled?", "Interested in vendor space at a summer festival.", "Planning a trip around the kite festival. What dates should we target?"],
+  amusements: ["Do the piers offer group ticket discounts?", "Which rides are open in early May?", "Planning a school trip to the piers. Who should we contact?"],
   beaches: ["Which beaches allow dogs in September?", "Are there surf lessons for beginners?", "Where can we rent beach wheelchairs?"],
   dining: ["Can you recommend seafood restaurants for a rehearsal dinner?", "Looking for late-night dining options near Pacific Ave.", "Are there gluten-free friendly spots on the boardwalk?"],
-  groups: ["We're planning a 60-person team trip and need lodging plus activities.", "Interested in the Convention Center for a two-day regional meeting.", "Organizing a youth tournament — what venues are available?"],
+  groups: ["We're planning a 60-person team trip and need lodging plus activities.", "Interested in the Convention Center for a two-day regional meeting.", "Organizing a youth tournament. What venues are available?"],
 };
 
 

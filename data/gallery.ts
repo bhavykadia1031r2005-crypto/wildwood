@@ -33,7 +33,7 @@ export const galleryItems: GalleryItem[] = [
     title: "The Wildwoods sign",
     location: "Boardwalk plaza, Wildwood",
     category: "boardwalk",
-    tip: "Go early for an empty frame — or come during the kite festival for a sky full of colour.",
+    tip: "Go early for an empty frame, or come during the kite festival for a sky full of colour.",
   },
   {
     id: "sunrise-northeast",
@@ -81,7 +81,7 @@ export const galleryItems: GalleryItem[] = [
     title: "Watch the tram car",
     location: "Boardwalk at the Convention Center",
     category: "boardwalk",
-    tip: "Frame it head-on as it rolls toward you — then step aside for the ride by.",
+    tip: "Frame it head-on as it rolls toward you, then step aside for the ride by.",
   },
   {
     id: "sun-clouds",
@@ -105,7 +105,7 @@ export const galleryItems: GalleryItem[] = [
     title: "Through the dunes",
     location: "North Wildwood",
     category: "beachfront",
-    tip: "Stay on marked paths — dune grass protects the beach.",
+    tip: "Stay on marked paths. Dune grass protects the beach.",
   },
   {
     id: "ferris-night",
@@ -129,7 +129,7 @@ export const galleryItems: GalleryItem[] = [
     title: "Lollipop sign",
     location: "The Wildwoods",
     category: "local",
-    tip: "One of the island's most-photographed motel signs — look up against a clear blue sky.",
+    tip: "One of the island's most-photographed motel signs. Look up against a clear blue sky.",
   },
   {
     id: "kites",
@@ -153,7 +153,7 @@ export const galleryItems: GalleryItem[] = [
     title: "The sign at night",
     location: "Boardwalk plaza, Wildwood",
     category: "sunset-neon",
-    tip: "The letters glow after dark — use the beach balls as foreground.",
+    tip: "The letters glow after dark. Use the beach balls as foreground.",
   },
   {
     id: "piers-entrance",
@@ -161,7 +161,7 @@ export const galleryItems: GalleryItem[] = [
     title: "Pier arches",
     location: "Morey's Piers",
     category: "rides",
-    tip: "Symmetry works here — centre the arch and wait for a gap in the crowd.",
+    tip: "Symmetry works here: centre the arch and wait for a gap in the crowd.",
   },
   {
     id: "sunrise-glow",
@@ -185,7 +185,7 @@ export const galleryItems: GalleryItem[] = [
     title: "Boardwalk at dusk, then",
     location: "The Boardwalk (archival)",
     category: "sunset-neon",
-    tip: "Archival image from the Library of Congress — the boardwalk ritual hasn't changed much.",
+    tip: "Archival image from the Library of Congress. The boardwalk ritual hasn't changed much.",
   },
   {
     id: "crest-arch",
@@ -217,6 +217,6 @@ export const galleryItems: GalleryItem[] = [
     title: "Bayside calm",
     location: "Back bay, the Wildwoods",
     category: "local",
-    tip: "The bay goes glassy around sunset — the best time for reflections.",
+    tip: "The bay goes glassy around sunset, the best time for reflections.",
   },
 ];

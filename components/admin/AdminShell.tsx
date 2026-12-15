@@ -252,7 +252,7 @@ function Header({ title, crumbs, editing, onMenu }: { title: string; crumbs: str
           </div>
           <span
             className="hidden items-center gap-1.5 rounded-md bg-sun-50 px-2 py-1 text-[0.72rem] font-semibold text-[#7a6400] ring-1 ring-inset ring-sun-200 md:inline-flex"
-            title={editing ? "Edits are saved in this browser only — nothing is published" : "UI preview with generated demo data — not connected to live analytics"}
+            title={editing ? "Edits are saved in this browser only. Nothing is published" : "UI preview with generated demo data, not connected to live analytics"}
           >
             <span className="size-1.5 rounded-full bg-sun-500" aria-hidden="true" />
             {editing ? "Demo editor" : "Demo data"}

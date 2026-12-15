@@ -47,13 +47,13 @@ export function MobileMenu({
           exit={{ clipPath: "circle(0% at calc(100% - 3.5rem) 3.5rem)" }}
           transition={{ duration: 0.65, ease }}
         >
-          {/* Decorative sun & wave, drawn from the brand palette */}
-          <div aria-hidden="true" className="pointer-events-none absolute -right-24 bottom-24 size-72 rounded-full bg-linear-to-b from-sun-500 to-orange-500 opacity-90" />
+          {/* Decorative sun & wave, drawn from the brand palette. Fixed so they stay at the bottom, not behind links, when the menu scrolls. */}
+          <div aria-hidden="true" className="pointer-events-none fixed -right-24 bottom-24 size-72 rounded-full bg-linear-to-b from-sun-500 to-orange-500 opacity-90" />
           <svg
             aria-hidden="true"
             viewBox="0 0 400 120"
             preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-40 w-full text-turquoise-500"
+            className="pointer-events-none fixed inset-x-0 bottom-0 h-40 w-full text-turquoise-500"
           >
             <path d="M0 60c60-40 110-40 170 0s120 40 230-10v70H0z" fill="currentColor" opacity="0.9" />
             <path d="M0 90c70-30 130-25 190 5s120 25 210-15v40H0z" fill="#087D9C" />
@@ -112,13 +112,15 @@ export function MobileMenu({
             >
               {primaryCta.label}
             </Link>
-            <Link
-              href={secondaryCta.href}
-              onClick={onClose}
-              className="inline-flex h-14 items-center justify-center rounded-full bg-white px-7 font-semibold text-teal-600"
-            >
-              {secondaryCta.label}
-            </Link>
+            {secondaryCta.label && (
+              <Link
+                href={secondaryCta.href}
+                onClick={onClose}
+                className="inline-flex h-14 items-center justify-center rounded-full bg-white px-7 font-semibold text-teal-600"
+              >
+                {secondaryCta.label}
+              </Link>
+            )}
           </motion.div>
           <button
             type="button"

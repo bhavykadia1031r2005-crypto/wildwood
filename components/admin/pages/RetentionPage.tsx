@@ -55,7 +55,7 @@ export function RetentionPage() {
           <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-orange-100/60 text-orange-600"><Fingerprint className="size-4" aria-hidden="true" /></span>
           <div className="text-[0.82rem] text-gray-600">
             <p className="font-semibold text-gray-900">Returning visitor</p>
-            A browser that comes back with the same first-party visitor ID (analytics consent given). It tells you the device returned — not who the person is.
+            A browser that comes back with the same first-party visitor ID (analytics consent given). It tells you the device returned, not who the person is.
           </div>
         </div>
         <div className="flex gap-3 rounded-xl border border-gray-200 bg-white p-4">
@@ -69,9 +69,9 @@ export function RetentionPage() {
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Returning visitors" value={fmtNumber(k.returningVisitors)} sub={`${fmtPercent(k.visitors ? k.returningVisitors / k.visitors : 0)} of ${fmtNumber(k.visitors)} visitors`} info="Active in the period, first recorded visit before it." />
-        <StatCard label="Came back within 30 days" value={thirty.rate === null ? "—" : fmtPercent(thirty.rate)} sub={thirty.rate === null ? "Not enough follow-up time yet" : `${fmtNumber(thirty.returned)} of ${fmtNumber(thirty.eligible)} visitors`} info="Visitors first seen in the 12 months up to the end of the period, with at least 30 days of follow-up data." />
+        <StatCard label="Came back within 30 days" value={thirty.rate === null ? "N/A" : fmtPercent(thirty.rate)} sub={thirty.rate === null ? "Not enough follow-up time yet" : `${fmtNumber(thirty.returned)} of ${fmtNumber(thirty.eligible)} visitors`} info="Visitors first seen in the 12 months up to the end of the period, with at least 30 days of follow-up data." />
         <StatCard label="Returning → inquiry" value={fmtPercent(nvr.returning.conversion, 2)} sub={`vs ${fmtPercent(nvr.first.conversion, 2)} for first-time visitors`} info="Share of returning visitors in the period who submitted an inquiry." />
-        <StatCard label="First visit → first inquiry" value={firstInq.median === null ? "—" : fmtDuration(firstInq.median)} sub={`median across ${fmtNumber(firstInq.total)} first inquiries`} />
+        <StatCard label="First visit → first inquiry" value={firstInq.median === null ? "N/A" : fmtDuration(firstInq.median)} sub={`median across ${fmtNumber(firstInq.total)} first inquiries`} />
       </div>
 
       <div className="grid gap-5 xl:grid-cols-3">

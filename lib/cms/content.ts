@@ -87,12 +87,12 @@ export const defaultContent: SiteContent = {
   places: pointsOfInterest,
   thingsToDo: {
     title: "More to explore *in the Wildwoods.*",
-    intro: "From neon-lit piers and free beaches to vineyard patios, local history and a round of golf — pick your kind of fun.",
+    intro: "From neon-lit piers and free beaches to vineyard patios, local history and a round of golf: pick your kind of fun.",
   },
   categories: moreToExplore,
   staysCopy: {
     title: "Stay a little *longer.*",
-    intro: "From neon-lit Doo Wop motels to bayside homes and shady campgrounds — find the right base for your days on the island.",
+    intro: "From neon-lit Doo Wop motels to bayside homes and shady campgrounds, find the right base for your days on the island.",
     notice: "Sample listings: names, prices and ratings are illustrative until a booking partner feed is connected.",
   },
   stays: sampleStays,
@@ -111,7 +111,7 @@ export const defaultContent: SiteContent = {
     ],
     eyebrow: "Take Wildwoods with you",
     title: "Your pocket *guide* to the island.",
-    text: "Scan the code to open our mobile visitor guide — areas, beach essentials and the best photo spots, ready on your phone. No app, no sign-up.",
+    text: "Scan the code to open our mobile visitor guide: areas, beach essentials and the best photo spots, ready on your phone. No app, no sign-up.",
   },
   cta: {
     title: "Your next great story *starts here.*",
@@ -123,27 +123,16 @@ export const defaultContent: SiteContent = {
   },
   footer: {
     blurb:
-      "North Wildwood, Wildwood, Wildwood Crest and West Wildwood — one island of free beaches, boardwalk thrills and Doo Wop style on the Jersey Shore.",
+      "North Wildwood, Wildwood, Wildwood Crest and West Wildwood: one island of free beaches, boardwalk thrills and Doo Wop style on the Jersey Shore.",
     newsletterTitle: "Sunny news, straight to your inbox.",
+    // Only links to real pages, not to homepage sections.
     columns: [
-      {
-        id: "explore",
-        title: "Explore",
-        links: [
-          link("Beaches", "/#explore"),
-          link("Boardwalk", "/#things-to-do"),
-          link("Attractions", "/#explore"),
-          link("Events", "/events"),
-          link("Dining", "/#explore"),
-        ],
-      },
       {
         id: "plan",
         title: "Plan Your Visit",
         links: [
-          link("Places to Stay", "/#stays"),
-          link("Customize Your Itinerary", "/#itinerary"),
-          link("Explore the Map", "/#explore"),
+          link("Events", "/events"),
+          link("Visitor Information", "/visitor-information"),
           link("Travel Information", "/guide#getting-here"),
           link("Visitor Guide", "/guide"),
           link("Your Wishlist", "/wishlist"),
@@ -153,12 +142,10 @@ export const defaultContent: SiteContent = {
         id: "discover",
         title: "Discover",
         links: [
-          link("Photo Gallery", "/#things-to-do"),
-          link("Area Guides", "/#explore"),
-          link("Family Activities", "/#itinerary"),
-          link("Local Experiences", "/#things-to-do"),
           link("Business Info", "/business-info"),
           link("Convention Center", "/business-info#convention-center"),
+          link("About Us", "/about"),
+          link("Contact Us", "/contact"),
         ],
       },
     ],

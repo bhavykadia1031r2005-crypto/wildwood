@@ -76,7 +76,7 @@ export const stays: Stay[] = [
     amenities: ["pool", "parking", "wifi"],
     imageId: "doo-wop-motel-doors",
     description:
-      "Candy-coloured doors, a heated pool and a neon sign straight out of 1959 — two blocks from the Crest's quieter beaches.",
+      "Candy-coloured doors, a heated pool and a neon sign straight out of 1959, two blocks from the Crest's quieter beaches.",
     rank: 1,
   },
   {
@@ -104,7 +104,7 @@ export const stays: Stay[] = [
     amenities: ["parking", "wifi", "pet-friendly"],
     imageId: "bayside-homes",
     description:
-      "A four-bedroom bayside home with a private dock, outdoor shower and sunset deck — room for the whole crew.",
+      "A four-bedroom bayside home with a private dock, outdoor shower and sunset deck, with room for the whole crew.",
     rank: 3,
   },
   {
@@ -200,7 +200,7 @@ export const stays: Stay[] = [
     maxGuests: 5,
     amenities: ["parking", "wifi", "pet-friendly"],
     imageId: "sun-through-clouds",
-    description: "A breezy two-bedroom bungalow a short walk from Sunset Lake — kayaks and a fire pit included.",
+    description: "A breezy two-bedroom bungalow a short walk from Sunset Lake, with kayaks and a fire pit included.",
     rank: 10,
   },
   {
@@ -252,7 +252,7 @@ export const stays: Stay[] = [
     maxGuests: 4,
     amenities: ["parking", "pet-friendly"],
     imageId: "sunrise-glow",
-    description: "Rustic cabins and shady sites under the pines — an easy-going base for budget beach days.",
+    description: "Rustic cabins and shady sites under the pines: an easy-going base for budget beach days.",
     rank: 14,
   },
 ];

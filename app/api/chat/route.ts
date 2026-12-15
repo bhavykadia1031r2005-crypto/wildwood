@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { FALLBACK_ANSWER, localAnswer, presetAnswer } from "@/lib/assistant/presets";
 import { ASSISTANT_SYSTEM_PROMPT } from "@/lib/assistant/systemPrompt";
 
 /**
@@ -11,6 +12,9 @@ import { ASSISTANT_SYSTEM_PROMPT } from "@/lib/assistant/systemPrompt";
  * Errors before the first event are returned as normal HTTP status codes.
  *
  * Needs ANTHROPIC_API_KEY (or another Anthropic credential) on the server.
+ * The question buttons always get a ready-made answer (lib/assistant/presets.ts)
+ * without calling the model. Typed questions get one too, in the same format,
+ * when the model isn't connected or is unavailable.
  */
 
 const MODEL = "claude-opus-5-5";
@@ -54,6 +58,41 @@ function parseMessages(body: unknown): Anthropic.Beta.BetaMessageParam[] | null 
   return messages;
 }
 
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Sends a ready-made answer in the same stream format as the model, a few words at a time. */
+function cannedResponse(text: string) {
+  const encoder = new TextEncoder();
+  const words = text.split(/(?<=\s)/);
+  let cancelled = false;
+  const body = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const send = (event: Record<string, unknown>) => controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`));
+      await sleep(450);
+      for (let i = 0; i < words.length && !cancelled; i += 3) {
+        send({ t: "text", v: words.slice(i, i + 3).join("") });
+        await sleep(30);
+      }
+      if (cancelled) return;
+      send({ t: "done", stop: "end_turn" });
+      controller.close();
+    },
+    cancel() {
+      cancelled = true;
+    },
+  });
+  return new Response(body, {
+    headers: {
+      "Content-Type": "application/x-ndjson; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
+/** No credentials at all: the client fails before sending anything. */
+const isNotConfigured = (err: unknown) => err instanceof Anthropic.AnthropicError && !(err instanceof Anthropic.APIError);
+
 function errorResponse(err: unknown) {
   if (err instanceof Anthropic.AuthenticationError || err instanceof Anthropic.PermissionDeniedError) {
     console.error("[chat] Anthropic credentials rejected:", err.message);
@@ -88,6 +127,12 @@ export async function POST(request: Request) {
   const messages = parseMessages(body);
   if (!messages) return Response.json({ error: "invalid" }, { status: 400 });
 
+  // Question buttons: answer straight away, no model call.
+  const question = messages[messages.length - 1].content as string;
+  const asked = messages.filter((m) => m.role === "user").map((m) => m.content as string);
+  const preset = presetAnswer(question);
+  if (preset) return cannedResponse(preset);
+
   const stream = getClient().beta.messages.stream(
     {
       model: MODEL,
@@ -108,7 +153,12 @@ export async function POST(request: Request) {
   try {
     first = await events.next();
   } catch (err) {
-    return errorResponse(err);
+    // Not connected yet: answer from the ready-made answers, without logging an error each time.
+    if (isNotConfigured(err)) return cannedResponse(localAnswer(asked) ?? FALLBACK_ANSWER);
+    const res = errorResponse(err);
+    // Model unavailable (bad key, busy, outage): use a ready-made answer when one fits.
+    const local = localAnswer(asked);
+    return local && res.status !== 400 ? cannedResponse(local) : res;
   }
 
   const encoder = new TextEncoder();

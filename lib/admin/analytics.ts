@@ -175,6 +175,77 @@ export function sourceBreakdown(ds: DemoDataset, r: DayRange, service: ServiceFi
   }).sort((a, b) => b.sessions - a.sessions);
 }
 
+export type VisitorKind = "known" | "anonymous";
+export type VisitorListRow = {
+  visitorId: string;
+  kind: VisitorKind;
+  customerId?: string;
+  name: string;
+  email?: string;
+  firstSeen: number;
+  visits: number;
+  lastVisit: number;
+  source: SourceId;
+  inquiries: number;
+};
+export type VisitorGroup = { visitors: number; visits: number; share: number; rows: VisitorListRow[] };
+
+/**
+ * Visitors in the period split into known ones (identified by an inquiry on or
+ * before the end of the period, so we have a name and email) and anonymous ones.
+ * The site has no visitor accounts, so an inquiry is the closest thing to a login.
+ */
+export function visitorsByKind(ds: DemoDataset, r: DayRange, service: ServiceFilter): Record<VisitorKind, VisitorGroup> {
+  const sessions = sessionsIn(ds, r, service);
+  const identifiedBy = new Map<string, number>();
+  for (const i of ds.inquiries) {
+    const first = identifiedBy.get(i.visitorId);
+    if (i.day <= r.end && (first === undefined || i.day < first)) identifiedBy.set(i.visitorId, i.day);
+  }
+  const inquiriesBy = new Map<string, number>();
+  for (const i of inquiriesIn(ds, r, service)) inquiriesBy.set(i.visitorId, (inquiriesBy.get(i.visitorId) ?? 0) + 1);
+
+  const byVisitor = new Map<string, Session[]>();
+  for (const s of sessions) {
+    const list = byVisitor.get(s.visitorId);
+    if (list) list.push(s);
+    else byVisitor.set(s.visitorId, [s]);
+  }
+
+  const groups: Record<VisitorKind, VisitorGroup> = {
+    known: { visitors: 0, visits: 0, share: 0, rows: [] },
+    anonymous: { visitors: 0, visits: 0, share: 0, rows: [] },
+  };
+  byVisitor.forEach((list, visitorId) => {
+    const visitor = ds.visitorById.get(visitorId)!;
+    const known = identifiedBy.has(visitorId) && visitor.customerId;
+    const customer = known ? ds.customerById.get(visitor.customerId!) : undefined;
+    const sourceCounts = new Map<SourceId, number>();
+    list.forEach((s) => sourceCounts.set(s.source, (sourceCounts.get(s.source) ?? 0) + 1));
+    const kind: VisitorKind = customer ? "known" : "anonymous";
+    groups[kind].rows.push({
+      visitorId,
+      kind,
+      customerId: customer?.id,
+      name: customer?.name ?? `Visitor ${visitorId.slice(1).toUpperCase()}`,
+      email: customer?.email,
+      firstSeen: visitor.firstDay,
+      visits: list.length,
+      lastVisit: Math.max(...list.map((s) => s.day)),
+      source: [...sourceCounts.entries()].sort((a, b) => b[1] - a[1])[0][0],
+      inquiries: inquiriesBy.get(visitorId) ?? 0,
+    });
+  });
+
+  for (const g of Object.values(groups)) {
+    g.rows.sort((a, b) => b.visits - a.visits || b.lastVisit - a.lastVisit);
+    g.visitors = g.rows.length;
+    g.visits = g.rows.reduce((n, row) => n + row.visits, 0);
+    g.share = sessions.length ? g.visits / sessions.length : 0;
+  }
+  return groups;
+}
+
 export type ServiceRow = {
   id: ServiceId;
   label: string;

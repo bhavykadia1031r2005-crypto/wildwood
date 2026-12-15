@@ -3,20 +3,15 @@
 import { useState } from "react";
 import { CircleAlert, Database, Radar, ShieldCheck } from "lucide-react";
 import { REPS } from "@/lib/admin/demoData";
+import { ENV_GROUPS } from "@/lib/admin/envVars";
 import { Badge, Button, Card, CardHeader, Select, Switch } from "../ui";
 
-const ENV_VARS = [
-  { name: "DATABASE_URL", purpose: "PostgreSQL connection for analytics and inquiries (server only)" },
-  { name: "ANALYTICS_INGEST_SECRET", purpose: "Signs events accepted by the collection endpoint (server only)" },
-  { name: "ADMIN_AUTH_SECRET", purpose: "Session secret for admin sign-in (server only)" },
-  { name: "NEXT_PUBLIC_ANALYTICS_ENABLED", purpose: "Turns the consent-aware tracker on in the browser" },
-];
-
-export function SettingsPage() {
+export function SettingsPage({ envSet }: { envSet: Record<string, boolean> }) {
   const [consentRequired, setConsentRequired] = useState(true);
   const [truncateIp, setTruncateIp] = useState(true);
   const [retention, setRetention] = useState("26");
   const [cookieDays, setCookieDays] = useState("395");
+  const active = ENV_GROUPS.flatMap((g) => g.vars).filter((v) => !v.planned);
 
   return (
     <div className="space-y-5">
@@ -81,16 +76,39 @@ export function SettingsPage() {
           </ul>
         </Card>
 
-        <Card>
-          <CardHeader title="Environment variables" description="Needed when connecting real data" />
-          <ul className="divide-y divide-gray-100 px-5 pb-3 pt-2">
-            {ENV_VARS.map((v) => (
-              <li key={v.name} className="py-2.5">
-                <code className="text-[0.8rem] font-semibold text-teal-600">{v.name}</code>
-                <p className="text-[0.75rem] text-gray-500">{v.purpose}</p>
-              </li>
+        <Card className="xl:col-span-2">
+          <CardHeader
+            title="Environment variables"
+            description={`${active.filter((v) => envSet[v.name]).length} of ${active.length} set. Everything is optional: blank settings use the defaults described below.`}
+            info="Values go in .env.local on your computer, or in your hosting provider's environment settings, and take effect after a restart or redeploy. Values are never shown here, only whether each one is set."
+          />
+          <div className="grid gap-x-8 px-5 pb-4 pt-2 lg:grid-cols-2">
+            {ENV_GROUPS.map((g) => (
+              <section key={g.title} className="pt-3">
+                <h3 className="text-[0.75rem] font-semibold uppercase tracking-wide text-gray-400">{g.title}</h3>
+                <ul className="mt-1 divide-y divide-gray-100">
+                  {g.vars.map((v) => (
+                    <li key={v.name} className="flex items-start justify-between gap-3 py-2.5">
+                      <span className="min-w-0">
+                        <code className="break-all text-[0.8rem] font-semibold text-teal-600">{v.name}</code>
+                        <span className="block text-[0.75rem] text-gray-500">
+                          {v.purpose}
+                          {v.scope === "server" && " (server only)"}
+                        </span>
+                      </span>
+                      {v.planned ? (
+                        <Badge>Planned</Badge>
+                      ) : envSet[v.name] ? (
+                        <Badge tone="teal">Set</Badge>
+                      ) : (
+                        <Badge tone="sun">Not set</Badge>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
             ))}
-          </ul>
+          </div>
         </Card>
       </div>
     </div>

@@ -1,30 +1,41 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Bar, BarChart, CartesianGrid, Tooltip, XAxis, YAxis } from "recharts";
-import { servicePerformance, sourceBreakdown } from "@/lib/admin/analytics";
-import { fmtNumber, fmtPercent } from "@/lib/admin/format";
+import { servicePerformance, visitorsByKind, type VisitorKind } from "@/lib/admin/analytics";
+import { sourceLabel } from "@/lib/admin/demoData";
+import { fmtDay, fmtNumber, fmtPercent } from "@/lib/admin/format";
 import { BarList, C, ChartFrame, TooltipBox } from "../charts";
+import { CustomerDrawer } from "../CustomerDrawer";
 import { useDashboard } from "../DashboardProvider";
 import { DemoNotice } from "../DemoNotice";
 import { KpiCards } from "../KpiCards";
 import { TrafficCard, useTraffic } from "../blocks";
 import { useExport } from "../useExport";
-import { Card, CardHeader, Td, Th } from "../ui";
+import { Button, Card, CardHeader, Segmented, Td, Th } from "../ui";
+
+const PAGE = 20;
 
 export function VisitorsPage() {
   const { data, range, service } = useDashboard();
   const traffic = useTraffic();
-  const sources = useMemo(() => sourceBreakdown(data, range, service), [data, range, service]);
+  const groups = useMemo(() => visitorsByKind(data, range, service), [data, range, service]);
   const services = useMemo(() => servicePerformance(data, range).sort((a, b) => b.pageViews - a.pageViews), [data, range]);
+  const [kind, setKind] = useState<VisitorKind>("known");
+  const [shown, setShown] = useState(PAGE);
+  const [open, setOpen] = useState<string | null>(null);
+  const group = groups[kind];
+  const rows = group.rows.slice(0, shown);
 
-  useExport("traffic-sources", sources, [
-    { header: "Source", value: (r) => r.label },
-    { header: "Visits", value: (r) => r.sessions },
-    { header: "Share of visits", value: (r) => fmtPercent(r.share) },
-    { header: "Unique visitors", value: (r) => r.visitors },
+  useExport("visitors", [...groups.known.rows, ...groups.anonymous.rows], [
+    { header: "Type", value: (r) => (r.kind === "known" ? "Known" : "Anonymous") },
+    { header: "Visitor", value: (r) => r.name },
+    { header: "Email", value: (r) => r.email ?? "" },
+    { header: "Visits", value: (r) => r.visits },
+    { header: "First seen", value: (r) => fmtDay(r.firstSeen) },
+    { header: "Last visit", value: (r) => fmtDay(r.lastVisit) },
+    { header: "Main source", value: (r) => sourceLabel(r.source) },
     { header: "Inquiries", value: (r) => r.inquiries },
-    { header: "Inquiry conversion", value: (r) => fmtPercent(r.conversion, 2) },
   ]);
 
   return (
@@ -34,39 +45,93 @@ export function VisitorsPage() {
       <TrafficCard traffic={traffic} />
 
       <Card>
-        <CardHeader title="Source performance" description="Which channels bring visitors who go on to inquire" info="Conversion = unique visitors from the channel who submitted an inquiry in a visit started by that channel ÷ unique visitors from the channel." />
-        <div className="mt-3 overflow-x-auto">
-          <table className="w-full min-w-[640px]">
-            <thead className="border-y border-gray-100 bg-gray-50/60">
+        <CardHeader
+          title="Known and anonymous visitors"
+          description={
+            kind === "known"
+              ? "Visitors who have identified themselves by sending an inquiry, so you have their name and email"
+              : "Visitors who haven't identified themselves yet"
+          }
+          info="The site has no visitor accounts, so sending an inquiry is the closest thing to logging in. A visitor counts as known if they sent one on or before the end of the period; all their visits in the period are counted."
+          action={
+            <Segmented
+              label="Visitor type"
+              value={kind}
+              onChange={(k) => {
+                setKind(k);
+                setShown(PAGE);
+              }}
+              options={[
+                { id: "known", label: `Known (${fmtNumber(groups.known.visitors)})` },
+                { id: "anonymous", label: `Anonymous (${fmtNumber(groups.anonymous.visitors)})` },
+              ]}
+            />
+          }
+        />
+        <dl className="mt-4 grid grid-cols-2 gap-px border-y border-gray-100 bg-gray-100 sm:grid-cols-4">
+          {[
+            { label: "Visitors", value: fmtNumber(group.visitors) },
+            { label: "Visits", value: fmtNumber(group.visits) },
+            { label: "Visits per visitor", value: group.visitors ? (group.visits / group.visitors).toFixed(1) : "0" },
+            { label: "Share of all visits", value: fmtPercent(group.share) },
+          ].map((m) => (
+            <div key={m.label} className="bg-white px-5 py-3">
+              <dt className="text-[0.75rem] font-medium text-gray-500">{m.label}</dt>
+              <dd className="mt-0.5 text-lg font-semibold tabular-nums text-gray-900">{m.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[720px]">
+            <thead className="border-b border-gray-100 bg-gray-50/60">
               <tr>
-                <Th>Source</Th>
+                <Th>Visitor</Th>
                 <Th align="right">Visits</Th>
-                <Th>Share</Th>
-                <Th align="right">Visitors</Th>
+                <Th>First seen</Th>
+                <Th>Last visit</Th>
+                <Th>Main source</Th>
                 <Th align="right">Inquiries</Th>
-                <Th align="right">Conversion</Th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
-              {sources.map((s) => (
-                <tr key={s.id} className="hover:bg-gray-50/60">
-                  <Td className="font-medium text-gray-900">{s.label}</Td>
-                  <Td align="right">{fmtNumber(s.sessions)}</Td>
-                  <Td>
-                    <span className="flex items-center gap-2">
-                      <span className="h-1.5 w-24 rounded-full bg-gray-100">
-                        <span className="block h-1.5 rounded-full bg-teal-500" style={{ width: `${s.share * 100}%` }} />
-                      </span>
-                      <span className="text-[0.78rem] tabular-nums text-gray-500">{fmtPercent(s.share)}</span>
-                    </span>
+              {rows.map((r) => (
+                <tr key={r.visitorId} className="hover:bg-gray-50/60">
+                  <Td className="text-gray-900">
+                    {r.customerId ? (
+                      <button type="button" onClick={() => setOpen(r.customerId!)} className="text-left hover:text-teal-600">
+                        <span className="block font-medium">{r.name}</span>
+                        <span className="block text-[0.75rem] text-gray-500">{r.email}</span>
+                      </button>
+                    ) : (
+                      <span className="font-medium">{r.name}</span>
+                    )}
                   </Td>
-                  <Td align="right">{fmtNumber(s.visitors)}</Td>
-                  <Td align="right">{fmtNumber(s.inquiries)}</Td>
-                  <Td align="right" className="font-medium text-gray-900">{fmtPercent(s.conversion, 2)}</Td>
+                  <Td align="right">{fmtNumber(r.visits)}</Td>
+                  <Td>{fmtDay(r.firstSeen)}</Td>
+                  <Td>{fmtDay(r.lastVisit)}</Td>
+                  <Td>{sourceLabel(r.source)}</Td>
+                  <Td align="right">{fmtNumber(r.inquiries)}</Td>
                 </tr>
               ))}
+              {!rows.length && (
+                <tr>
+                  <td colSpan={6} className="px-4 py-8 text-center text-sm text-gray-500">
+                    No {kind} visitors in this period.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
+        </div>
+        <div className="flex items-center justify-between gap-3 border-t border-gray-100 px-5 py-3 text-[0.8rem] text-gray-500">
+          <span>
+            Showing {fmtNumber(rows.length)} of {fmtNumber(group.visitors)}
+          </span>
+          {shown < group.visitors && (
+            <Button size="sm" onClick={() => setShown((n) => n + PAGE)}>
+              Show more
+            </Button>
+          )}
         </div>
       </Card>
 
@@ -110,6 +175,7 @@ export function VisitorsPage() {
           </div>
         </Card>
       </div>
+      <CustomerDrawer customerId={open} onClose={() => setOpen(null)} />
     </div>
   );
 }

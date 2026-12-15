@@ -57,7 +57,7 @@ export function InquiriesPage() {
         <StatCard label="Unique people" value={fmtNumber(stats.unique)} sub="submitted at least one inquiry" delta={compare ? change(stats.unique, before?.unique) : undefined} />
         <StatCard label="Inquiry conversion" value={fmtPercent(visitors ? stats.unique / visitors : 0, 2)} sub={`of ${fmtNumber(visitors)} unique visitors`} info="Unique visitors with ≥1 inquiry ÷ unique visitors × 100." />
         <StatCard label="Qualified leads" value={fmtNumber(stats.qualified)} sub={`${fmtPercent(stats.total ? stats.qualified / stats.total : 0)} of inquiries`} delta={compare ? change(stats.qualified, before?.qualified) : undefined} />
-        <StatCard label="Avg. first response" value={stats.avgResponseHours === null ? "—" : formatHours(stats.avgResponseHours)} sub="from submission to first contact" />
+        <StatCard label="Avg. first response" value={stats.avgResponseHours === null ? "N/A" : formatHours(stats.avgResponseHours)} sub="from submission to first contact" />
       </div>
 
       <div className="grid gap-5 xl:grid-cols-3">

@@ -147,7 +147,7 @@ export function areaName(id: string) {
 export function itineraryToText(it: Itinerary) {
   const lines = [it.title.toUpperCase(), it.summary, ""];
   for (const day of it.days) {
-    lines.push(`DAY ${day.day} — ${day.theme}`);
+    lines.push(`DAY ${day.day}: ${day.theme}`);
     for (const stop of day.stops) {
       lines.push(
         `  ${stop.slot[0].toUpperCase()}${stop.slot.slice(1)}: ${stop.activity.title} (${areaName(stop.activity.area)})`,
@@ -155,6 +155,6 @@ export function itineraryToText(it: Itinerary) {
     }
     lines.push("");
   }
-  lines.push("Suggestions only — check hours and seasonal availability before you go.");
+  lines.push("Suggestions only. Check hours and seasonal availability before you go.");
   return lines.join("\n");
 }

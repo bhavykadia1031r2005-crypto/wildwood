@@ -86,7 +86,7 @@ export const activities: Activity[] = [
   {
     id: "beach-day-wildwood",
     title: "Claim your spot on the free beach",
-    description: "Set up near a lifeguard stand on the wide Wildwood beach — no beach tags required.",
+    description: "Set up near a lifeguard stand on the wide Wildwood beach, no beach tags required.",
     area: "wildwood",
     slots: ["morning", "afternoon"],
     styles: ["family", "relax", "romantic"],
@@ -130,7 +130,7 @@ export const activities: Activity[] = [
   {
     id: "pier-rides-night",
     title: "Pier rides after dark",
-    description: "Morey's Piers light up at night — coasters, the Giant Wheel and classic carnival games.",
+    description: "Morey's Piers light up at night: coasters, the Giant Wheel and classic carnival games.",
     area: "wildwood",
     slots: ["evening"],
     styles: ["family", "adventure", "romantic"],
@@ -152,7 +152,7 @@ export const activities: Activity[] = [
   {
     id: "coasters",
     title: "Coaster marathon",
-    description: "Work through the wooden and steel coasters across the piers — start with the biggest drop.",
+    description: "Work through the wooden and steel coasters across the piers. Start with the biggest drop.",
     area: "wildwood",
     slots: ["afternoon", "evening"],
     styles: ["adventure"],
@@ -188,7 +188,7 @@ export const activities: Activity[] = [
   {
     id: "boardwalk-pizza",
     title: "Boardwalk pizza crawl",
-    description: "Compare slices from a few classic counters — debate the winner over fresh-cut fries.",
+    description: "Compare slices from a few classic counters, then debate the winner over fresh-cut fries.",
     area: "wildwood",
     slots: ["afternoon", "evening"],
     styles: ["foodie", "family", "adventure"],
@@ -210,7 +210,7 @@ export const activities: Activity[] = [
   {
     id: "harbor-seafood",
     title: "Seafood at Otten's Harbor",
-    description: "Dinner by the docks where fishing boats tie up — order whatever came in that day.",
+    description: "Dinner by the docks where fishing boats tie up. Order whatever came in that day.",
     area: "wildwood",
     slots: ["evening"],
     styles: ["foodie", "romantic", "relax"],
@@ -244,7 +244,7 @@ export const activities: Activity[] = [
   {
     id: "boardwalk-shopping",
     title: "Souvenir hunt on the boardwalk",
-    description: "Hoodies, hermit crabs, airbrushed tees and kitschy keepsakes — haggling optional.",
+    description: "Hoodies, hermit crabs, airbrushed tees and kitschy keepsakes. Haggling optional.",
     area: "wildwood",
     slots: ["afternoon", "evening"],
     styles: ["family", "foodie", "relax"],
@@ -401,7 +401,7 @@ export const activities: Activity[] = [
   {
     id: "spa-pool",
     title: "Poolside reset",
-    description: "Take the afternoon off — lounge at your motel pool with a paperback and a lemonade.",
+    description: "Take the afternoon off and lounge at your motel pool with a paperback and a lemonade.",
     area: "wildwood-crest",
     slots: ["afternoon"],
     styles: ["relax", "romantic"],
@@ -424,7 +424,7 @@ export const activities: Activity[] = [
   {
     id: "night-walk",
     title: "Neon night walk",
-    description: "Stroll the full boardwalk after dark when every sign is lit — ending with frozen custard.",
+    description: "Stroll the full boardwalk after dark when every sign is lit, ending with frozen custard.",
     area: "wildwood",
     slots: ["evening"],
     styles: ["romantic", "relax", "foodie", "family"],

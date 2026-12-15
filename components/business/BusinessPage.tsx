@@ -45,7 +45,7 @@ export function BusinessHero() {
             <Accent text="Open for *business.*" className="text-sun-400" />
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl">
-            Marketing support for local businesses, and an oceanfront convention center for meetings, shows and events — all in one
+            Marketing support for local businesses, and an oceanfront convention center for meetings, shows and events, all in one
             place.
           </p>
         </div>

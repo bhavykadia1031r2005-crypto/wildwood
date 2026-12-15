@@ -3,12 +3,18 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Briefcase, Building2, ChevronDown } from "lucide-react";
+import { ArrowRight, Briefcase, Building2, ChevronDown, Compass, Phone, Waves } from "lucide-react";
 import type { NavLink } from "@/lib/cms/content";
 import { cn } from "@/lib/utils";
 import { navItemClass } from "./navStyles";
 
-const iconFor = (href: string) => (href.includes("convention") ? Building2 : Briefcase);
+const iconFor = (href: string) => {
+  if (href.includes("convention")) return Building2;
+  if (href.startsWith("/about")) return Waves;
+  if (href.startsWith("/visitor-information")) return Compass;
+  if (href.startsWith("/contact")) return Phone;
+  return Briefcase;
+};
 
 /**
  * Menu item with a dropdown of related links (disclosure pattern): opens on hover

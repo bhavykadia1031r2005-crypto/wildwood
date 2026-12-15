@@ -57,6 +57,31 @@ const sections: SearchEntry[] = [
     keywords: "guide visitor information travel parking getting here tips",
   },
   {
+    id: "p-visitor-info",
+    kind: "Page",
+    label: "Visitor information",
+    description: "Directions, parking, beach rules, getting around and FAQ",
+    href: "/visitor-information",
+    keywords:
+      "visitor information directions parking meters tram car shuttle bus taxi nj transit beach rules lifeguards beach tags dogs pets surfing biking bicycle boat ramp kayak wheelchair accessible faq questions",
+  },
+  {
+    id: "p-about",
+    kind: "Page",
+    label: "About us",
+    description: "The island, its history, awards and future",
+    href: "/about",
+    keywords: "about us history heritage doo wop lenape anglesea awards accolades future plans",
+  },
+  {
+    id: "p-contact",
+    kind: "Page",
+    label: "Contact us",
+    description: "Visitor line, information centers, town halls and beach patrol",
+    href: "/contact",
+    keywords: "contact us phone number call email address help information center town hall police beach patrol lifeguard emergency",
+  },
+  {
     id: "p-events",
     kind: "Page",
     label: "Events calendar",

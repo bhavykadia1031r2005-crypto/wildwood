@@ -58,8 +58,8 @@ export function CohortsPage() {
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Customers with repeat inquiries" value={fmtNumber(repeat.repeatCustomers)} sub={`of ${fmtNumber(repeat.customers)} identified customers`} />
-        <StatCard label="Avg. time between inquiries" value={repeat.avgDaysBetween === null ? "—" : fmtDuration(Math.round(repeat.avgDaysBetween))} sub="for people who inquired more than once" />
-        <StatCard label="Repeat lead conversion" value={repeat.repeatConversion === null ? "—" : fmtPercent(repeat.repeatConversion)} sub="repeat inquirers with a later inquiry converted" />
+        <StatCard label="Avg. time between inquiries" value={repeat.avgDaysBetween === null ? "N/A" : fmtDuration(Math.round(repeat.avgDaysBetween))} sub="for people who inquired more than once" />
+        <StatCard label="Repeat lead conversion" value={repeat.repeatConversion === null ? "N/A" : fmtPercent(repeat.repeatConversion)} sub="repeat inquirers with a later inquiry converted" />
         <StatCard label="Back after a year+" value={fmtNumber(gaps.find((g) => g.days === 365)?.visitors ?? 0)} sub="visitors returning after 365+ days away" />
       </div>
 
